@@ -1,0 +1,2910 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <!-- ============================================================
+       RAJ_ELITE — Premium E-Commerce Website
+       Design: Luxury Dark Theme with Gold Accents
+       Fonts: Cormorant Garamond (display) + DM Sans (body)
+  ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raj_Elite | Premium Online Store</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Raj_Elite — Your destination for premium quality products. Discover curated collections crafted for those who demand excellence." />
+  <meta name="keywords" content="Raj Elite, premium store, online shopping, luxury products, elite collection" />
+  <meta name="author" content="Raj_Elite" />
+  <meta property="og:title" content="Raj_Elite | Premium Online Store" />
+  <meta property="og:description" content="Curated collections for those who demand excellence." />
+  <meta property="og:type" content="website" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://rajelite.com/" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <!-- Remixicon Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES — DARK & LIGHT THEME
+    ============================================================ */
+    :root {
+      /* Dark Theme (default) */
+      --bg-primary:    #09090f;
+      --bg-secondary:  #111118;
+      --bg-card:       #14141d;
+      --bg-glass:      rgba(20,20,29,0.72);
+      --border:        rgba(201,168,76,0.18);
+      --border-soft:   rgba(255,255,255,0.07);
+
+      --gold:          #C9A84C;
+      --gold-light:    #E8CC7A;
+      --gold-dim:      rgba(201,168,76,0.15);
+      --crimson:       #8B2635;
+      --crimson-light: #B33347;
+
+      --text-primary:  #F5F0E8;
+      --text-secondary:#A8A0A0;
+      --text-muted:    #5E5858;
+
+      --shadow-gold:   0 0 40px rgba(201,168,76,0.15);
+      --shadow-card:   0 20px 60px rgba(0,0,0,0.5);
+
+      --radius-sm:  8px;
+      --radius-md:  16px;
+      --radius-lg:  24px;
+      --radius-xl:  40px;
+
+      --transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body:    'DM Sans', sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg-primary:    #FAFAF7;
+      --bg-secondary:  #F2EFE8;
+      --bg-card:       #FFFFFF;
+      --bg-glass:      rgba(255,255,255,0.8);
+      --border:        rgba(201,168,76,0.3);
+      --border-soft:   rgba(0,0,0,0.08);
+
+      --gold:          #A8862E;
+      --gold-light:    #C9A84C;
+      --gold-dim:      rgba(168,134,46,0.1);
+      --crimson:       #8B2635;
+
+      --text-primary:  #1A1614;
+      --text-secondary:#5A5050;
+      --text-muted:    #9A9090;
+
+      --shadow-gold:   0 0 40px rgba(168,134,46,0.12);
+      --shadow-card:   0 20px 60px rgba(0,0,0,0.08);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    ::selection { background: var(--gold); color: var(--bg-primary); }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    img { max-width: 100%; display: block; }
+    a  { text-decoration: none; color: inherit; }
+
+    /* ============================================================
+       UTILITIES
+    ============================================================ */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    .section { padding: clamp(4rem, 10vw, 7rem) 0; }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      line-height: 1.75;
+    }
+
+    .gold-divider {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 1.25rem 0 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.85rem 2.2rem;
+      border-radius: 3px;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.1);
+      transform: translateX(-110%) skewX(-15deg);
+      transition: transform 0.45s ease;
+    }
+    .btn:hover::after { transform: translateX(110%) skewX(-15deg); }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--bg-primary);
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(201,168,76,0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+    .btn-outline:hover {
+      background: var(--gold-dim);
+      transform: translateY(-2px);
+    }
+
+    /* ============================================================
+       NOISE OVERLAY (texture)
+    ============================================================ */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    /* ============================================================
+       PARTICLES CANVAS
+    ============================================================ */
+    #particles-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.25rem 0;
+      transition: var(--transition);
+    }
+
+    .navbar.scrolled {
+      background: var(--bg-glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 0;
+    }
+
+    .navbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar__logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .navbar__logo span { color: var(--gold); }
+
+    .navbar__logo-icon {
+      width: 34px;
+      height: 34px;
+      background: var(--gold);
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--bg-primary);
+      font-family: var(--font-body);
+      letter-spacing: 0;
+    }
+
+    .navbar__links {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .navbar__links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .navbar__links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    .navbar__links a:hover { color: var(--text-primary); }
+    .navbar__links a:hover::after { width: 100%; }
+
+    .navbar__actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .theme-toggle {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    .cart-btn {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .cart-btn:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+
+    .cart-badge {
+      position: absolute;
+      top: -4px; right: -4px;
+      width: 16px; height: 16px;
+      background: var(--gold);
+      color: var(--bg-primary);
+      font-size: 0.6rem;
+      font-weight: 700;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--text-primary);
+      transition: var(--transition);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--bg-primary);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: color 0.3s;
+      letter-spacing: 0.03em;
+    }
+
+    .mobile-menu a:hover { color: var(--gold); }
+
+    .mobile-close {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: var(--transition);
+    }
+
+    .mobile-close:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 80% at 20% 80%, rgba(139,38,53,0.08) 0%, transparent 50%),
+        var(--bg-primary);
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+    }
+
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      background: var(--gold-dim);
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero__badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    .hero__badge-text {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 8vw, 6.5rem);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero__title-line { display: block; overflow: hidden; }
+    .hero__title-line span {
+      display: block;
+      animation: slideUp 0.9s cubic-bezier(0.4,0,0.2,1) both;
+    }
+    .hero__title-line:nth-child(1) span { animation-delay: 0.1s; }
+    .hero__title-line:nth-child(2) span { animation-delay: 0.25s; }
+    .hero__title-line:nth-child(3) span { animation-delay: 0.4s; }
+
+    @keyframes slideUp {
+      from { transform: translateY(110%); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+
+    .hero__title .accent { color: var(--gold); font-style: italic; }
+
+    .hero__desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      max-width: 500px;
+      animation: fadeIn 1s ease 0.6s both;
+    }
+
+    .hero__cta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeIn 1s ease 0.8s both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero__stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 4rem;
+      animation: fadeIn 1s ease 1s both;
+    }
+
+    .hero__stat-num {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .hero__stat-num span { color: var(--gold); }
+
+    .hero__stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    .hero__visual {
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 45%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero__ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      animation: rotate 20s linear infinite;
+    }
+
+    .hero__ring:nth-child(1) { width: 400px; height: 400px; animation-duration: 25s; }
+    .hero__ring:nth-child(2) { width: 550px; height: 550px; animation-duration: 35s; animation-direction: reverse; }
+    .hero__ring:nth-child(3) { width: 700px; height: 700px; animation-duration: 45s; }
+
+    @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .hero__centerpiece {
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dim), rgba(139,38,53,0.15));
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      position: relative;
+      z-index: 1;
+      backdrop-filter: blur(20px);
+    }
+
+    .hero__centerpiece-inner {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: -0.02em;
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      animation: fadeIn 1s ease 1.5s both;
+      z-index: 1;
+    }
+
+    .scroll-indicator__line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0%, 100% { transform: scaleY(0); transform-origin: top; }
+      50%       { transform: scaleY(1); transform-origin: top; }
+    }
+
+    /* ============================================================
+       MARQUEE TICKER
+    ============================================================ */
+    .ticker {
+      overflow: hidden;
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.85rem 0;
+      background: var(--bg-secondary);
+    }
+
+    .ticker__track {
+      display: flex;
+      gap: 3rem;
+      animation: ticker 28s linear infinite;
+      width: max-content;
+    }
+
+    .ticker__item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      white-space: nowrap;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .ticker__item i { color: var(--gold); font-size: 0.8rem; }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       ABOUT SECTION
+    ============================================================ */
+    #about {
+      background: var(--bg-secondary);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #about::before {
+      content: 'ELITE';
+      position: absolute;
+      top: 50%; right: -4%;
+      transform: translateY(-50%);
+      font-family: var(--font-display);
+      font-size: clamp(8rem, 18vw, 16rem);
+      font-weight: 700;
+      color: var(--border-soft);
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: -0.05em;
+      opacity: 0.4;
+    }
+
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about__image-wrap {
+      position: relative;
+    }
+
+    .about__image-box {
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-primary) 100%);
+      border: 1px solid var(--border-soft);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about__image-content {
+      font-family: var(--font-display);
+      font-size: 7rem;
+      color: var(--gold);
+      opacity: 0.25;
+      font-weight: 700;
+    }
+
+    .about__image-badge {
+      position: absolute;
+      bottom: 1.5rem; right: -1.5rem;
+      background: var(--gold);
+      color: var(--bg-primary);
+      padding: 1rem 1.4rem;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .about__image-badge-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .about__image-badge-text {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .about__image-dot {
+      position: absolute;
+      top: -1rem; left: -1rem;
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--gold-dim);
+    }
+
+    .about__features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+
+    .about__feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 1.1rem;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      transition: var(--transition);
+    }
+
+    .about__feature:hover {
+      border-color: var(--border);
+      transform: translateY(-2px);
+    }
+
+    .about__feature-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .about__feature-text {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .about__feature-text strong {
+      display: block;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+      font-size: 0.88rem;
+    }
+
+    /* ============================================================
+       SERVICES / CATEGORIES SECTION
+    ============================================================ */
+    #services {
+      position: relative;
+    }
+
+    .services__header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .services__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      padding: 2.2rem;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+      cursor: pointer;
+      group: true;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--gold-dim), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .service-card:hover::before { opacity: 1; }
+    .service-card:hover {
+      border-color: var(--border);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .service-card__number {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--border-soft);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      transition: color 0.4s ease;
+    }
+
+    .service-card:hover .service-card__number { color: var(--gold-dim); }
+
+    .service-card__icon {
+      width: 52px; height: 52px;
+      border-radius: var(--radius-sm);
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 1.35rem;
+      margin-bottom: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .service-card:hover .service-card__icon {
+      background: var(--gold);
+      color: var(--bg-primary);
+      border-color: var(--gold);
+    }
+
+    .service-card__title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+      color: var(--text-primary);
+    }
+
+    .service-card__desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .service-card__arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 1.4rem;
+      transition: gap 0.3s ease;
+    }
+
+    .service-card:hover .service-card__arrow { gap: 0.8rem; }
+
+    /* ============================================================
+       FEATURED PRODUCTS (Portfolio)
+    ============================================================ */
+    #products {
+      background: var(--bg-secondary);
+    }
+
+    .products__header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .products__filters {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      border: 1px solid var(--border-soft);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: var(--font-body);
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    .products__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-card);
+      border-color: var(--border);
+    }
+
+    .product-card__image {
+      width: 100%;
+      aspect-ratio: 1;
+      background: var(--bg-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-card__image-icon {
+      font-size: 3.5rem;
+      opacity: 0.15;
+      transition: var(--transition);
+    }
+
+    .product-card:hover .product-card__image-icon {
+      opacity: 0.25;
+      transform: scale(1.1);
+    }
+
+    .product-card__badge {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 40px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .badge-new    { background: var(--gold);   color: var(--bg-primary); }
+    .badge-sale   { background: var(--crimson); color: #fff; }
+    .badge-hot    { background: #C94C4C;        color: #fff; }
+
+    .product-card__actions {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      opacity: 0;
+      transform: translateX(10px);
+      transition: var(--transition);
+    }
+
+    .product-card:hover .product-card__actions {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .product-action-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--bg-glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: var(--transition);
+    }
+
+    .product-action-btn:hover {
+      background: var(--gold);
+      color: var(--bg-primary);
+      border-color: var(--gold);
+    }
+
+    .product-card__body {
+      padding: 1.4rem;
+    }
+
+    .product-card__category {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .product-card__name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      line-height: 1.25;
+    }
+
+    .product-card__rating {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .stars { color: var(--gold); font-size: 0.75rem; }
+
+    .rating-count {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .product-card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .product-card__price {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .product-card__price .original {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      font-weight: 400;
+      margin-left: 0.5rem;
+    }
+
+    .add-to-cart {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--bg-primary);
+      border: none;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .add-to-cart:hover {
+      background: var(--gold-light);
+      transform: rotate(90deg) scale(1.1);
+    }
+
+    /* ============================================================
+       TESTIMONIALS
+    ============================================================ */
+    #testimonials {
+      position: relative;
+      overflow: hidden;
+    }
+
+    #testimonials::before {
+      content: '"';
+      position: absolute;
+      top: -2rem; left: 5%;
+      font-family: var(--font-display);
+      font-size: 25rem;
+      color: var(--border-soft);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0.3;
+    }
+
+    .testimonials__header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .testimonials__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      padding: 2.2rem;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .testimonial-card:hover {
+      border-color: var(--border);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .testimonial-card--featured {
+      border-color: var(--border);
+      background: linear-gradient(135deg, var(--bg-card), rgba(201,168,76,0.03));
+    }
+
+    .testimonial__quote {
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .testimonial__text {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 1.8rem;
+    }
+
+    .testimonial__author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .testimonial__avatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--crimson));
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .testimonial__name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .testimonial__role {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* ============================================================
+       BLOG / LATEST SECTION
+    ============================================================ */
+    #blog {
+      background: var(--bg-secondary);
+    }
+
+    .blog__header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .blog__grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .blog-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .blog-card:hover {
+      border-color: var(--border);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .blog-card__image {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: var(--bg-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--gold);
+      opacity: 0.3;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blog-card--featured .blog-card__image { aspect-ratio: 4/3; }
+
+    .blog-card__image-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(9,9,15,0.7), transparent);
+    }
+
+    .blog-card__tag {
+      position: absolute;
+      bottom: 1rem; left: 1rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 40px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: var(--bg-primary);
+    }
+
+    .blog-card__body { padding: 1.5rem; }
+
+    .blog-card__meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .blog-card__meta i { color: var(--gold); }
+
+    .blog-card__title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+      margin-bottom: 0.7rem;
+      transition: color 0.3s;
+    }
+
+    .blog-card:hover .blog-card__title { color: var(--gold); }
+
+    .blog-card--featured .blog-card__title { font-size: 1.5rem; }
+
+    .blog-card__excerpt {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .blog-card__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 1.2rem;
+      transition: gap 0.3s ease;
+    }
+
+    .blog-card:hover .blog-card__link { gap: 0.8rem; }
+
+    /* ============================================================
+       CONTACT SECTION
+    ============================================================ */
+    #contact {
+      position: relative;
+    }
+
+    .contact__grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact__info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact__info-icon {
+      width: 46px; height: 46px;
+      border-radius: var(--radius-sm);
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact__info-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .contact__info-value {
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+    }
+
+    .social-link {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      transition: var(--transition);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .social-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-dim);
+      transform: translateY(-3px);
+    }
+
+    /* Form */
+    .contact__form {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    .form-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 0.85rem 1.1rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--gold);
+      background: var(--bg-secondary);
+      box-shadow: 0 0 0 3px var(--gold-dim);
+    }
+
+    .form-textarea { resize: vertical; min-height: 120px; }
+
+    .form-input.error, .form-textarea.error {
+      border-color: var(--crimson);
+    }
+
+    .form-error {
+      font-size: 0.72rem;
+      color: var(--crimson-light);
+      margin-top: 0.25rem;
+      display: none;
+    }
+
+    .form-error.visible { display: block; }
+
+    .form-success {
+      padding: 1rem 1.25rem;
+      background: rgba(76,201,76,0.1);
+      border: 1px solid rgba(76,201,76,0.25);
+      border-radius: var(--radius-sm);
+      color: #5de05d;
+      font-size: 0.88rem;
+      display: none;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .form-success.visible { display: flex; }
+
+    /* ============================================================
+       CTA BANNER
+    ============================================================ */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--gold) 0%, #8B6820 100%);
+      padding: 4rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -20%;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .cta-banner::after {
+      content: '';
+      position: absolute;
+      bottom: -40%; right: -10%;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.08);
+    }
+
+    .cta-banner__content { position: relative; z-index: 1; }
+
+    .cta-banner__title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      color: var(--bg-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-banner__text {
+      font-size: 1rem;
+      color: rgba(9,9,15,0.7);
+      margin-bottom: 2rem;
+    }
+
+    .btn-dark {
+      background: var(--bg-primary);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .btn-dark:hover {
+      background: var(--bg-secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-soft);
+      padding: 4rem 0 1.5rem;
+    }
+
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer__brand-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin: 1.25rem 0 1.75rem;
+      max-width: 280px;
+    }
+
+    .footer__heading {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer__links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .footer__links a {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .footer__links a:hover { color: var(--gold); }
+
+    .footer__newsletter-form {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .footer__newsletter-input {
+      flex: 1;
+      padding: 0.7rem 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .footer__newsletter-input:focus { border-color: var(--gold); }
+
+    .footer__newsletter-btn {
+      padding: 0.7rem 1.2rem;
+      background: var(--gold);
+      color: var(--bg-primary);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .footer__newsletter-btn:hover { background: var(--gold-light); }
+
+    .footer__bottom {
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer__copy {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer__copy span { color: var(--gold); }
+
+    .footer__bottom-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer__bottom-links a {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+
+    .footer__bottom-links a:hover { color: var(--gold); }
+
+    /* ============================================================
+       BACK TO TOP
+    ============================================================ */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--bg-primary);
+      border: none;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      transition: var(--transition);
+      opacity: 0;
+      transform: translateY(20px);
+      z-index: 500;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(201,168,76,0.4);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .about__grid  { grid-template-columns: 1fr; gap: 3rem; }
+      .about__image-wrap { display: none; }
+      .contact__grid { grid-template-columns: 1fr; gap: 3rem; }
+      .blog__grid   { grid-template-columns: 1fr 1fr; }
+      .blog-card--featured { grid-column: 1 / -1; }
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .navbar__links { display: none; }
+      .hamburger { display: flex; }
+      .hero__visual { display: none; }
+      .hero__stats { gap: 2rem; flex-wrap: wrap; }
+      .blog__grid { grid-template-columns: 1fr; }
+      .footer__grid { grid-template-columns: 1fr; gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .hero__title { font-size: 2.8rem; }
+      .hero__cta { flex-direction: column; align-items: flex-start; }
+      .products__header { flex-direction: column; align-items: flex-start; }
+      .footer__bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Noise Texture -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="navbar__inner">
+        <!-- Logo -->
+        <a href="#hero" class="navbar__logo" aria-label="Raj_Elite Home">
+          <div class="navbar__logo-icon" aria-hidden="true">RE</div>
+          Raj<span>_Elite</span>
+        </a>
+
+        <!-- Nav Links -->
+        <ul class="navbar__links" role="list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <!-- Actions -->
+        <div class="navbar__actions">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+            <i class="ri-moon-line" id="themeIcon"></i>
+          </button>
+          <button class="cart-btn" aria-label="Shopping cart, 3 items">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="cart-badge" aria-hidden="true">3</span>
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Open mobile menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Mobile navigation" aria-modal="true">
+    <button class="mobile-close" id="mobileClose" aria-label="Close mobile menu">
+      <i class="ri-close-line"></i>
+    </button>
+    <a href="#about" onclick="closeMobileMenu()">About</a>
+    <a href="#services" onclick="closeMobileMenu()">Services</a>
+    <a href="#products" onclick="closeMobileMenu()">Products</a>
+    <a href="#blog" onclick="closeMobileMenu()">Blog</a>
+    <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+  </div>
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section id="hero" aria-label="Hero section">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+    <div class="container">
+      <div class="hero__content">
+        <div class="hero__badge" data-aos="fade-down" data-aos-delay="100">
+          <span class="hero__badge-dot" aria-hidden="true"></span>
+          <span class="hero__badge-text">Now Offering Premium Collections</span>
+        </div>
+
+        <h1 class="hero__title" aria-label="Raj Elite — Excellence in every product">
+          <span class="hero__title-line"><span>Redefining</span></span>
+          <span class="hero__title-line"><span class="accent">Excellence</span></span>
+          <span class="hero__title-line"><span>in Shopping.</span></span>
+        </h1>
+
+        <p class="hero__desc">
+          Curated collections for discerning individuals. From luxury essentials
+          to cutting-edge finds — Raj_Elite brings you the world's finest, delivered to your door.
+        </p>
+
+        <div class="hero__cta">
+          <a href="#products" class="btn btn-primary">
+            Shop Now <i class="ri-arrow-right-line"></i>
+          </a>
+          <a href="#about" class="btn btn-outline">
+            Discover More
+          </a>
+        </div>
+
+        <div class="hero__stats" aria-label="Business statistics">
+          <div>
+            <div class="hero__stat-num" data-count="12">0<span>K+</span></div>
+            <div class="hero__stat-label">Happy Customers</div>
+          </div>
+          <div>
+            <div class="hero__stat-num" data-count="850">0<span>+</span></div>
+            <div class="hero__stat-label">Products Listed</div>
+          </div>
+          <div>
+            <div class="hero__stat-num" data-count="99">0<span>%</span></div>
+            <div class="hero__stat-label">Satisfaction Rate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Decorative Visual (desktop) -->
+    <div class="hero__visual" aria-hidden="true">
+      <div class="hero__ring"></div>
+      <div class="hero__ring"></div>
+      <div class="hero__ring"></div>
+      <div class="hero__centerpiece">
+        <div class="hero__centerpiece-inner">RE</div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator" aria-hidden="true">
+      <div class="scroll-indicator__line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TICKER / MARQUEE
+  ============================================================ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <!-- Duplicated for seamless loop -->
+      <span class="ticker__item"><i class="ri-star-fill"></i> Free Shipping Over $99</span>
+      <span class="ticker__item"><i class="ri-shield-check-fill"></i> Authentic Products Guaranteed</span>
+      <span class="ticker__item"><i class="ri-truck-fill"></i> Express Delivery Available</span>
+      <span class="ticker__item"><i class="ri-refresh-fill"></i> 30-Day Easy Returns</span>
+      <span class="ticker__item"><i class="ri-customer-service-2-fill"></i> 24/7 Customer Support</span>
+      <span class="ticker__item"><i class="ri-secure-payment-fill"></i> Secure Checkout</span>
+      <span class="ticker__item"><i class="ri-star-fill"></i> Free Shipping Over $99</span>
+      <span class="ticker__item"><i class="ri-shield-check-fill"></i> Authentic Products Guaranteed</span>
+      <span class="ticker__item"><i class="ri-truck-fill"></i> Express Delivery Available</span>
+      <span class="ticker__item"><i class="ri-refresh-fill"></i> 30-Day Easy Returns</span>
+      <span class="ticker__item"><i class="ri-customer-service-2-fill"></i> 24/7 Customer Support</span>
+      <span class="ticker__item"><i class="ri-secure-payment-fill"></i> Secure Checkout</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ABOUT SECTION
+  ============================================================ -->
+  <section id="about" class="section" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about__grid">
+        <!-- Image Column -->
+        <div class="about__image-wrap" data-aos="fade-right">
+          <div class="about__image-dot" aria-hidden="true"></div>
+          <div class="about__image-box" aria-label="Raj Elite brand illustration">
+            <div class="about__image-content" aria-hidden="true">RE</div>
+          </div>
+          <div class="about__image-badge" aria-label="10 years of excellence">
+            <div class="about__image-badge-num">10</div>
+            <div class="about__image-badge-text">Years of<br>Excellence</div>
+          </div>
+        </div>
+
+        <!-- Content Column -->
+        <div data-aos="fade-left" data-aos-delay="150">
+          <p class="section-label">About Raj_Elite</p>
+          <h2 class="section-title" id="about-title">
+            Where Quality Meets <em>Elegance</em>
+          </h2>
+          <div class="gold-divider" aria-hidden="true"></div>
+          <p class="section-sub" style="margin-bottom:1.5rem;">
+            Founded with a singular vision — to make premium quality accessible to everyone.
+            Raj_Elite curates the finest products from trusted brands and artisans worldwide,
+            bringing them to you with unmatched convenience and care.
+          </p>
+          <p class="section-sub">
+            We believe that everyone deserves the best. That's why we meticulously
+            select every item in our catalogue to ensure it meets our gold standard
+            of quality, authenticity, and value.
+          </p>
+
+          <div class="about__features">
+            <div class="about__feature" data-aos="zoom-in" data-aos-delay="100">
+              <div class="about__feature-icon" aria-hidden="true"><i class="ri-verified-badge-fill"></i></div>
+              <div class="about__feature-text">
+                <strong>100% Authentic</strong>
+                Every product verified & certified
+              </div>
+            </div>
+            <div class="about__feature" data-aos="zoom-in" data-aos-delay="200">
+              <div class="about__feature-icon" aria-hidden="true"><i class="ri-global-line"></i></div>
+              <div class="about__feature-text">
+                <strong>Global Sourcing</strong>
+                Best brands from 40+ countries
+              </div>
+            </div>
+            <div class="about__feature" data-aos="zoom-in" data-aos-delay="300">
+              <div class="about__feature-icon" aria-hidden="true"><i class="ri-customer-service-2-line"></i></div>
+              <div class="about__feature-text">
+                <strong>24/7 Support</strong>
+                Always here when you need us
+              </div>
+            </div>
+            <div class="about__feature" data-aos="zoom-in" data-aos-delay="400">
+              <div class="about__feature-icon" aria-hidden="true"><i class="ri-truck-line"></i></div>
+              <div class="about__feature-text">
+                <strong>Fast Delivery</strong>
+                Ships in 1–3 business days
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SERVICES / CATEGORIES SECTION
+  ============================================================ -->
+  <section id="services" class="section" aria-labelledby="services-title">
+    <div class="container">
+      <div class="services__header" data-aos="fade-up">
+        <p class="section-label">What We Offer</p>
+        <h2 class="section-title" id="services-title">Our <em>Core</em> Categories</h2>
+        <div class="gold-divider" style="margin: 1.25rem auto 0;" aria-hidden="true"></div>
+        <p class="section-sub" style="margin: 1rem auto 0; text-align:center;">
+          Six premium categories, thousands of products — all hand-picked for quality and value.
+        </p>
+      </div>
+
+      <div class="services__grid">
+        <div class="service-card" data-aos="fade-up" data-aos-delay="100" role="article">
+          <div class="service-card__number" aria-hidden="true">01</div>
+          <div class="service-card__icon" aria-hidden="true"><i class="ri-shirt-line"></i></div>
+          <h3 class="service-card__title">Fashion & Apparel</h3>
+          <p class="service-card__desc">
+            Trending styles, timeless classics, and exclusive designer pieces for men, women, and kids.
+          </p>
+          <a href="#products" class="service-card__arrow" aria-label="Explore Fashion category">
+            Explore <i class="ri-arrow-right-line"></i>
+          </a>
+        </div>
+
+        <div class="service-card" data-aos="fade-up" data-aos-delay="200" role="article">
+          <div class="service-card__number" aria-hidden="true">02</div>
+          <div class="service-card__icon" aria-hidden="true"><i class="ri-smartphone-line"></i></div>
+          <h3 class="service-card__title">Electronics & Tech</h3>
+          <p class="service-card__desc">
+            Cutting-edge gadgets, smart devices, and accessories from the world's leading tech brands.
+          </p>
+          <a href="#products" class="service-card__arrow" aria-label="Explore Electronics category">
+            Explore <i class="ri-arrow-right-line"></i>
+          </a>
+        </div>
+
+        <div class="service-card" data-aos="fade-up" data-aos-delay="300" role="article">
+          <div class="service-card__number" aria-hidden="true">03</div>
+          <div class="service-card__icon" aria-hidden="true"><i class="ri-home-heart-line"></i></div>
+          <h3 class="service-card__title">Home & Living</h3>
+          <p class="service-card__desc">
+            Elegant home décor, premium furniture, and smart appliances to elevate your living space.
+          </p>
+          <a href="#products" class="service-card__arrow" aria-label="Explore Home & Living category">
+            Explore <i class="ri-arrow-right-line"></i>
+          </a>
+        </div>
+
+        <div class="service-card" data-aos="fade-up" data-aos-delay="400" role="article">
+          <div class="service-card__number" aria-hidden="true">04</div>
+          <div class="service-card__icon" aria-hidden="true"><i class="ri-heart-pulse-line"></i></div>
+          <h3 class="service-card__title">Health & Beauty</h3>
+          <p class="service-card__desc">
+            Premium skincare, wellness products, and beauty essentials from trusted global brands.
+          </p>
+          <a href="#products" class="service-card__arrow" aria-label="Explore Health & Beauty category">
+            Explore <i class="ri-arrow-right-line"></i>
+          </a>
+        </div>
+
+        <div class="service-card" data-aos="fade-up" data-aos-delay="500" role="article">
+          <div class="service-card__number" aria-hidden="true">05</div>
+          <div class="service-card__icon" aria-hidden="true"><i class="ri-football-line"></i></div>
+          <h3 class="service-card__title">Sports & Outdoors</h3>
+          <p class="service-card__desc">
+            Professional-grade equipment, activewear, and outdoor gear for every adventure.
+          </p>
+          <a href="#products" class="service-card__arrow" aria-label="Explore Sports & Outdoors category">
+            Explore <i class="ri-arrow-right-line"></i>
+          </a>
+        </div>
+
+        <div class="service-card" data-aos="fade-up" data-aos-delay="600" role="article">
+          <div class="service-card__number" aria-hidden="true">06</div>
+          <div class="service-card__icon" aria-hidden="true"><i class="ri-book-open-line"></i></div>
+          <h3 class="service-card__title">Books & Learning</h3>
+          <p class="service-card__desc">
+            Bestsellers, rare editions, online courses, and learning tools for curious minds.
+          </p>
+          <a href="#products" class="service-card__arrow" aria-label="Explore Books & Learning category">
+            Explore <i class="ri-arrow-right-line"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FEATURED PRODUCTS (Portfolio)
+  ============================================================ -->
+  <section id="products" class="section" aria-labelledby="products-title">
+    <div class="container">
+      <div class="products__header">
+        <div data-aos="fade-right">
+          <p class="section-label">Featured Items</p>
+          <h2 class="section-title" id="products-title">Bestselling <em>Products</em></h2>
+        </div>
+        <div class="products__filters" data-aos="fade-left" role="group" aria-label="Product filters">
+          <button class="filter-btn active" onclick="filterProducts(this,'all')" aria-pressed="true">All</button>
+          <button class="filter-btn" onclick="filterProducts(this,'fashion')" aria-pressed="false">Fashion</button>
+          <button class="filter-btn" onclick="filterProducts(this,'tech')" aria-pressed="false">Tech</button>
+          <button class="filter-btn" onclick="filterProducts(this,'home')" aria-pressed="false">Home</button>
+          <button class="filter-btn" onclick="filterProducts(this,'beauty')" aria-pressed="false">Beauty</button>
+        </div>
+      </div>
+
+      <div class="products__grid" id="productsGrid">
+        <!-- Product Cards -->
+        <article class="product-card" data-category="fashion" data-aos="fade-up" data-aos-delay="100">
+          <div class="product-card__image">
+            <i class="ri-t-shirt-line product-card__image-icon" aria-hidden="true"></i>
+            <span class="product-card__badge badge-new" aria-label="New product">New</span>
+            <div class="product-card__actions">
+              <button class="product-action-btn" aria-label="Add to wishlist"><i class="ri-heart-line"></i></button>
+              <button class="product-action-btn" aria-label="Quick view"><i class="ri-eye-line"></i></button>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__category">Fashion</div>
+            <h3 class="product-card__name">Signature Linen Blazer</h3>
+            <div class="product-card__rating">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span class="rating-count">(128 reviews)</span>
+            </div>
+            <div class="product-card__footer">
+              <div class="product-card__price" aria-label="Price: $149">$149 <span class="original" aria-label="Original price: $199">$199</span></div>
+              <button class="add-to-cart" aria-label="Add Signature Linen Blazer to cart"><i class="ri-add-line"></i></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="tech" data-aos="fade-up" data-aos-delay="200">
+          <div class="product-card__image">
+            <i class="ri-headphone-line product-card__image-icon" aria-hidden="true"></i>
+            <span class="product-card__badge badge-hot" aria-label="Hot product">Hot</span>
+            <div class="product-card__actions">
+              <button class="product-action-btn" aria-label="Add to wishlist"><i class="ri-heart-line"></i></button>
+              <button class="product-action-btn" aria-label="Quick view"><i class="ri-eye-line"></i></button>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__category">Tech</div>
+            <h3 class="product-card__name">ProAudio Elite Headphones</h3>
+            <div class="product-card__rating">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span class="rating-count">(96 reviews)</span>
+            </div>
+            <div class="product-card__footer">
+              <div class="product-card__price" aria-label="Price: $289">$289</div>
+              <button class="add-to-cart" aria-label="Add ProAudio Elite Headphones to cart"><i class="ri-add-line"></i></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="home" data-aos="fade-up" data-aos-delay="300">
+          <div class="product-card__image">
+            <i class="ri-candle-line product-card__image-icon" aria-hidden="true"></i>
+            <span class="product-card__badge badge-sale" aria-label="Sale product">Sale</span>
+            <div class="product-card__actions">
+              <button class="product-action-btn" aria-label="Add to wishlist"><i class="ri-heart-line"></i></button>
+              <button class="product-action-btn" aria-label="Quick view"><i class="ri-eye-line"></i></button>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__category">Home</div>
+            <h3 class="product-card__name">Artisan Scented Candle Set</h3>
+            <div class="product-card__rating">
+              <span class="stars" aria-hidden="true">★★★★☆</span>
+              <span class="rating-count">(74 reviews)</span>
+            </div>
+            <div class="product-card__footer">
+              <div class="product-card__price" aria-label="Price: $58">$58 <span class="original" aria-label="Original price: $79">$79</span></div>
+              <button class="add-to-cart" aria-label="Add Artisan Scented Candle Set to cart"><i class="ri-add-line"></i></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="beauty" data-aos="fade-up" data-aos-delay="400">
+          <div class="product-card__image">
+            <i class="ri-leaf-line product-card__image-icon" aria-hidden="true"></i>
+            <span class="product-card__badge badge-new" aria-label="New product">New</span>
+            <div class="product-card__actions">
+              <button class="product-action-btn" aria-label="Add to wishlist"><i class="ri-heart-line"></i></button>
+              <button class="product-action-btn" aria-label="Quick view"><i class="ri-eye-line"></i></button>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__category">Beauty</div>
+            <h3 class="product-card__name">Organic Glow Serum</h3>
+            <div class="product-card__rating">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span class="rating-count">(212 reviews)</span>
+            </div>
+            <div class="product-card__footer">
+              <div class="product-card__price" aria-label="Price: $89">$89</div>
+              <button class="add-to-cart" aria-label="Add Organic Glow Serum to cart"><i class="ri-add-line"></i></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="tech" data-aos="fade-up" data-aos-delay="100">
+          <div class="product-card__image">
+            <i class="ri-watch-line product-card__image-icon" aria-hidden="true"></i>
+            <span class="product-card__badge badge-hot" aria-label="Hot product">Hot</span>
+            <div class="product-card__actions">
+              <button class="product-action-btn" aria-label="Add to wishlist"><i class="ri-heart-line"></i></button>
+              <button class="product-action-btn" aria-label="Quick view"><i class="ri-eye-line"></i></button>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__category">Tech</div>
+            <h3 class="product-card__name">SmartWatch Pro Series X</h3>
+            <div class="product-card__rating">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span class="rating-count">(341 reviews)</span>
+            </div>
+            <div class="product-card__footer">
+              <div class="product-card__price" aria-label="Price: $399">$399</div>
+              <button class="add-to-cart" aria-label="Add SmartWatch Pro Series X to cart"><i class="ri-add-line"></i></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="fashion" data-aos="fade-up" data-aos-delay="200">
+          <div class="product-card__image">
+            <i class="ri-briefcase-line product-card__image-icon" aria-hidden="true"></i>
+            <span class="product-card__badge badge-sale" aria-label="Sale product">Sale</span>
+            <div class="product-card__actions">
+              <button class="product-action-btn" aria-label="Add to wishlist"><i class="ri-heart-line"></i></button>
+              <button class="product-action-btn" aria-label="Quick view"><i class="ri-eye-line"></i></button>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__category">Fashion</div>
+            <h3 class="product-card__name">Executive Leather Tote</h3>
+            <div class="product-card__rating">
+              <span class="stars" aria-hidden="true">★★★★☆</span>
+              <span class="rating-count">(58 reviews)</span>
+            </div>
+            <div class="product-card__footer">
+              <div class="product-card__price" aria-label="Price: $219">$219 <span class="original" aria-label="Original price: $299">$299</span></div>
+              <button class="add-to-cart" aria-label="Add Executive Leather Tote to cart"><i class="ri-add-line"></i></button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div style="text-align:center; margin-top:3rem;" data-aos="fade-up">
+        <a href="#" class="btn btn-outline">
+          View All Products <i class="ri-arrow-right-line"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIALS
+  ============================================================ -->
+  <section id="testimonials" class="section" aria-labelledby="testimonials-title">
+    <div class="container">
+      <div class="testimonials__header" data-aos="fade-up">
+        <p class="section-label">Social Proof</p>
+        <h2 class="section-title" id="testimonials-title">What Our <em>Customers</em> Say</h2>
+        <div class="gold-divider" style="margin: 1.25rem auto 0;" aria-hidden="true"></div>
+      </div>
+
+      <div class="testimonials__grid">
+        <article class="testimonial-card testimonial-card--featured" data-aos="fade-up" data-aos-delay="100">
+          <div class="testimonial__quote" aria-hidden="true"><i class="ri-double-quotes-l"></i></div>
+          <p class="testimonial__text">
+            "Raj_Elite completely changed how I shop online. The quality of every single item
+            I've ordered has been exceptional — far beyond what I expected. My go-to store for everything premium."
+          </p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar" aria-hidden="true">SA</div>
+            <div>
+              <div class="testimonial__name">Sarah Ahmed</div>
+              <div class="testimonial__role">Lifestyle Blogger · Dubai</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="testimonial__quote" aria-hidden="true"><i class="ri-double-quotes-l"></i></div>
+          <p class="testimonial__text">
+            "Fast delivery, authentic products, and incredible customer service. What more could you ask for? Highly recommend!"
+          </p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar" aria-hidden="true">MK</div>
+            <div>
+              <div class="testimonial__name">Marcus Klein</div>
+              <div class="testimonial__role">Tech Entrepreneur · London</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="testimonial__quote" aria-hidden="true"><i class="ri-double-quotes-l"></i></div>
+          <p class="testimonial__text">
+            "I've shopped from dozens of online stores, and Raj_Elite stands head and shoulders above the rest. The curation is impeccable."
+          </p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar" aria-hidden="true">PP</div>
+            <div>
+              <div class="testimonial__name">Priya Patel</div>
+              <div class="testimonial__role">Fashion Designer · Mumbai</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BLOG SECTION
+  ============================================================ -->
+  <section id="blog" class="section" aria-labelledby="blog-title">
+    <div class="container">
+      <div class="blog__header">
+        <div data-aos="fade-right">
+          <p class="section-label">Our Journal</p>
+          <h2 class="section-title" id="blog-title">Latest <em>Stories</em></h2>
+        </div>
+        <a href="#" class="btn btn-outline" data-aos="fade-left">
+          All Articles <i class="ri-arrow-right-line"></i>
+        </a>
+      </div>
+
+      <div class="blog__grid">
+        <article class="blog-card blog-card--featured" data-aos="fade-right">
+          <div class="blog-card__image" aria-label="Featured blog post illustration">
+            <i class="ri-article-line" aria-hidden="true"></i>
+            <div class="blog-card__image-overlay" aria-hidden="true"></div>
+            <span class="blog-card__tag">Trending</span>
+          </div>
+          <div class="blog-card__body">
+            <div class="blog-card__meta">
+              <span><i class="ri-calendar-line" aria-hidden="true"></i> May 1, 2026</span>
+              <span><i class="ri-time-line" aria-hidden="true"></i> 6 min read</span>
+            </div>
+            <h3 class="blog-card__title">The Future of Luxury E-Commerce: How Raj_Elite Sets the Standard</h3>
+            <p class="blog-card__excerpt">
+              As the premium online retail space evolves, we explore what it takes to deliver
+              a truly exceptional shopping experience from curation to doorstep.
+            </p>
+            <a href="#" class="blog-card__link" aria-label="Read The Future of Luxury E-Commerce">
+              Read Article <i class="ri-arrow-right-line"></i>
+            </a>
+          </div>
+        </article>
+
+        <article class="blog-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="blog-card__image" aria-label="Blog post illustration">
+            <i class="ri-palette-line" aria-hidden="true"></i>
+            <div class="blog-card__image-overlay" aria-hidden="true"></div>
+            <span class="blog-card__tag">Style</span>
+          </div>
+          <div class="blog-card__body">
+            <div class="blog-card__meta">
+              <span><i class="ri-calendar-line" aria-hidden="true"></i> Apr 24, 2026</span>
+              <span><i class="ri-time-line" aria-hidden="true"></i> 4 min read</span>
+            </div>
+            <h3 class="blog-card__title">Summer 2026 Fashion Trends You Need to Know</h3>
+            <a href="#" class="blog-card__link" aria-label="Read Summer Fashion Trends article">
+              Read <i class="ri-arrow-right-line"></i>
+            </a>
+          </div>
+        </article>
+
+        <article class="blog-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="blog-card__image" aria-label="Blog post illustration">
+            <i class="ri-microscope-line" aria-hidden="true"></i>
+            <div class="blog-card__image-overlay" aria-hidden="true"></div>
+            <span class="blog-card__tag">Tech</span>
+          </div>
+          <div class="blog-card__body">
+            <div class="blog-card__meta">
+              <span><i class="ri-calendar-line" aria-hidden="true"></i> Apr 18, 2026</span>
+              <span><i class="ri-time-line" aria-hidden="true"></i> 5 min read</span>
+            </div>
+            <h3 class="blog-card__title">10 Gadgets That Will Transform Your Home in 2026</h3>
+            <a href="#" class="blog-card__link" aria-label="Read 10 Gadgets article">
+              Read <i class="ri-arrow-right-line"></i>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA BANNER
+  ============================================================ -->
+  <div class="cta-banner" data-aos="fade-up" role="complementary" aria-label="Newsletter signup">
+    <div class="container">
+      <div class="cta-banner__content">
+        <h2 class="cta-banner__title">Join the Elite Community</h2>
+        <p class="cta-banner__text">
+          Subscribe for exclusive deals, early access, and members-only offers.
+        </p>
+        <a href="#contact" class="btn btn-dark">
+          Get Exclusive Access <i class="ri-vip-crown-line"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CONTACT SECTION
+  ============================================================ -->
+  <section id="contact" class="section" aria-labelledby="contact-title">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:3.5rem;" data-aos="fade-up">
+        <p class="section-label">Get in Touch</p>
+        <h2 class="section-title" id="contact-title">We'd Love to <em>Hear</em> from You</h2>
+        <div class="gold-divider" style="margin: 1.25rem auto 0;" aria-hidden="true"></div>
+      </div>
+
+      <div class="contact__grid">
+        <!-- Info Column -->
+        <div data-aos="fade-right">
+          <div class="contact__info-item">
+            <div class="contact__info-icon" aria-hidden="true"><i class="ri-map-pin-line"></i></div>
+            <div>
+              <div class="contact__info-label">Our Address</div>
+              <div class="contact__info-value">Elite Tower, 14th Floor<br>Business Bay, Dubai, UAE</div>
+            </div>
+          </div>
+          <div class="contact__info-item">
+            <div class="contact__info-icon" aria-hidden="true"><i class="ri-phone-line"></i></div>
+            <div>
+              <div class="contact__info-label">Phone</div>
+              <div class="contact__info-value">+971 4 123 4567</div>
+            </div>
+          </div>
+          <div class="contact__info-item">
+            <div class="contact__info-icon" aria-hidden="true"><i class="ri-mail-line"></i></div>
+            <div>
+              <div class="contact__info-label">Email</div>
+              <div class="contact__info-value">hello@rajelite.com</div>
+            </div>
+          </div>
+          <div class="contact__info-item">
+            <div class="contact__info-icon" aria-hidden="true"><i class="ri-time-line"></i></div>
+            <div>
+              <div class="contact__info-label">Business Hours</div>
+              <div class="contact__info-value">Mon–Sat: 9 AM – 8 PM GST<br>Sunday: 11 AM – 6 PM GST</div>
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div class="social-links" role="list" aria-label="Social media links">
+            <a href="#" class="social-link" role="listitem" aria-label="Follow us on Instagram"><i class="ri-instagram-line"></i></a>
+            <a href="#" class="social-link" role="listitem" aria-label="Follow us on Twitter / X"><i class="ri-twitter-x-line"></i></a>
+            <a href="#" class="social-link" role="listitem" aria-label="Like us on Facebook"><i class="ri-facebook-fill"></i></a>
+            <a href="#" class="social-link" role="listitem" aria-label="Watch us on YouTube"><i class="ri-youtube-fill"></i></a>
+            <a href="#" class="social-link" role="listitem" aria-label="Connect on LinkedIn"><i class="ri-linkedin-fill"></i></a>
+          </div>
+        </div>
+
+        <!-- Form Column -->
+        <div data-aos="fade-left" data-aos-delay="150">
+          <form class="contact__form" id="contactForm" novalidate aria-label="Contact form">
+            <div class="form-row">
+              <div>
+                <label class="form-label" for="firstName">First Name *</label>
+                <input
+                  class="form-input"
+                  type="text"
+                  id="firstName"
+                  name="firstName"
+                  placeholder="John"
+                  required
+                  autocomplete="given-name"
+                  aria-required="true"
+                />
+                <span class="form-error" id="firstNameError" role="alert">Please enter your first name.</span>
+              </div>
+              <div>
+                <label class="form-label" for="lastName">Last Name *</label>
+                <input
+                  class="form-input"
+                  type="text"
+                  id="lastName"
+                  name="lastName"
+                  placeholder="Doe"
+                  required
+                  autocomplete="family-name"
+                  aria-required="true"
+                />
+                <span class="form-error" id="lastNameError" role="alert">Please enter your last name.</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address *</label>
+              <input
+                class="form-input"
+                type="email"
+                id="email"
+                name="email"
+                placeholder="john@example.com"
+                required
+                autocomplete="email"
+                aria-required="true"
+              />
+              <span class="form-error" id="emailError" role="alert">Please enter a valid email address.</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="subject">Subject</label>
+              <select class="form-select" id="subject" name="subject" aria-label="Select inquiry subject">
+                <option value="">Select a subject…</option>
+                <option value="order">Order Inquiry</option>
+                <option value="return">Returns & Refunds</option>
+                <option value="product">Product Question</option>
+                <option value="wholesale">Wholesale / Partnership</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="message">Message *</label>
+              <textarea
+                class="form-textarea"
+                id="message"
+                name="message"
+                placeholder="Tell us how we can help you…"
+                required
+                rows="5"
+                aria-required="true"
+              ></textarea>
+              <span class="form-error" id="messageError" role="alert">Please enter your message.</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+              Send Message <i class="ri-send-plane-line"></i>
+            </button>
+
+            <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+              <i class="ri-checkbox-circle-fill" aria-hidden="true"></i>
+              Message sent! We'll get back to you within 24 hours.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <!-- Brand -->
+        <div>
+          <a href="#hero" class="navbar__logo" style="font-size:1.8rem;" aria-label="Raj_Elite Home">
+            <div class="navbar__logo-icon" aria-hidden="true">RE</div>
+            Raj<span>_Elite</span>
+          </a>
+          <p class="footer__brand-desc">
+            Your destination for premium quality products. We curate the world's finest items
+            and bring them straight to your door with unmatched convenience.
+          </p>
+          <div class="social-links" role="list" aria-label="Footer social media links">
+            <a href="#" class="social-link" role="listitem" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+            <a href="#" class="social-link" role="listitem" aria-label="Twitter/X"><i class="ri-twitter-x-line"></i></a>
+            <a href="#" class="social-link" role="listitem" aria-label="Facebook"><i class="ri-facebook-fill"></i></a>
+            <a href="#" class="social-link" role="listitem" aria-label="YouTube"><i class="ri-youtube-fill"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="footer__heading">Quick Links</h4>
+          <ul class="footer__links" role="list">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Categories</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div>
+          <h4 class="footer__heading">Customer Support</h4>
+          <ul class="footer__links" role="list">
+            <li><a href="#">Track My Order</a></li>
+            <li><a href="#">Returns & Refunds</a></li>
+            <li><a href="#">Shipping Policy</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Size Guide</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div>
+          <h4 class="footer__heading">Newsletter</h4>
+          <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:1rem; line-height:1.65;">
+            Subscribe for exclusive deals and first access to new arrivals.
+          </p>
+          <div class="footer__newsletter-form" role="form" aria-label="Newsletter signup">
+            <input
+              class="footer__newsletter-input"
+              type="email"
+              placeholder="Your email…"
+              aria-label="Email for newsletter"
+            />
+            <button class="footer__newsletter-btn" aria-label="Subscribe to newsletter">
+              <i class="ri-send-plane-fill"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">
+          &copy; 2026 <span>Raj_Elite</span>. All rights reserved. Crafted with
+          <span aria-label="love">♥</span> for excellence.
+        </p>
+        <nav class="footer__bottom-links" aria-label="Legal links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTop" aria-label="Scroll back to top">
+    <i class="ri-arrow-up-line"></i>
+  </button>
+
+  <!-- ============================================================
+       AOS LIBRARY
+  ============================================================ -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    'use strict';
+
+    /* ============================================================
+       AOS Init
+    ============================================================ */
+    AOS.init({
+      duration: 700,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 60,
+    });
+
+    /* ============================================================
+       NAVBAR — scroll behaviour
+    ============================================================ */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* ============================================================
+       THEME TOGGLE (Dark / Light)
+    ============================================================ */
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon   = document.getElementById('themeIcon');
+    const html        = document.documentElement;
+
+    // Persist preference
+    const savedTheme = localStorage.getItem('raj-elite-theme') || 'dark';
+    html.setAttribute('data-theme', savedTheme);
+    updateThemeIcon(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      const next    = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('raj-elite-theme', next);
+      updateThemeIcon(next);
+    });
+
+    function updateThemeIcon(theme) {
+      themeIcon.className = theme === 'dark' ? 'ri-sun-line' : 'ri-moon-line';
+      themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+
+    /* ============================================================
+       MOBILE MENU
+    ============================================================ */
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    });
+
+    mobileClose.addEventListener('click', closeMobileMenu);
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    /* ============================================================
+       ANIMATED COUNTERS (Hero Stats)
+    ============================================================ */
+    function animateCounter(el, target, duration = 1800) {
+      const start = performance.now();
+      const update = (time) => {
+        const elapsed  = time - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const ease     = 1 - Math.pow(1 - progress, 3); // cubic ease-out
+        const value    = Math.round(ease * target);
+        const suffix   = el.querySelector('span').textContent;
+        el.textContent = value;
+        el.appendChild(el.querySelector('span') || (() => {
+          const s = document.createElement('span');
+          s.textContent = suffix;
+          return s;
+        })());
+        if (progress < 1) requestAnimationFrame(update);
+      };
+      requestAnimationFrame(update);
+    }
+
+    // Trigger counters when hero enters view
+    const statsEls = document.querySelectorAll('[data-count]');
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el     = entry.target;
+          const target = parseInt(el.dataset.count, 10);
+          animateCounter(el, target);
+          statsObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    statsEls.forEach(el => statsObserver.observe(el));
+
+    /* ============================================================
+       PRODUCT FILTER
+    ============================================================ */
+    function filterProducts(btn, category) {
+      // Update button states
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+
+      // Show/hide product cards
+      const cards = document.querySelectorAll('.product-card');
+      cards.forEach(card => {
+        const match = category === 'all' || card.dataset.category === category;
+        card.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+        if (match) {
+          card.style.opacity = '1';
+          card.style.transform = 'scale(1)';
+          card.style.display = '';
+        } else {
+          card.style.opacity = '0';
+          card.style.transform = 'scale(0.95)';
+          setTimeout(() => { if (!match) card.style.display = 'none'; }, 350);
+        }
+      });
+    }
+
+    /* ============================================================
+       ADD TO CART (demo)
+    ============================================================ */
+    document.querySelectorAll('.add-to-cart').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const badge = document.querySelector('.cart-badge');
+        const current = parseInt(badge.textContent, 10);
+        badge.textContent = current + 1;
+
+        // Bounce animation
+        this.style.transform = 'rotate(360deg) scale(1.2)';
+        setTimeout(() => { this.style.transform = ''; }, 400);
+      });
+    });
+
+    /* ============================================================
+       CONTACT FORM VALIDATION
+    ============================================================ */
+    const form = document.getElementById('contactForm');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      let valid = true;
+
+      // Validate first name
+      const firstName = document.getElementById('firstName');
+      const firstNameError = document.getElementById('firstNameError');
+      if (!firstName.value.trim()) {
+        firstName.classList.add('error');
+        firstNameError.classList.add('visible');
+        valid = false;
+      } else {
+        firstName.classList.remove('error');
+        firstNameError.classList.remove('visible');
+      }
+
+      // Validate last name
+      const lastName = document.getElementById('lastName');
+      const lastNameError = document.getElementById('lastNameError');
+      if (!lastName.value.trim()) {
+        lastName.classList.add('error');
+        lastNameError.classList.add('visible');
+        valid = false;
+      } else {
+        lastName.classList.remove('error');
+        lastNameError.classList.remove('visible');
+      }
+
+      // Validate email
+      const email = document.getElementById('email');
+      const emailError = document.getElementById('emailError');
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email.value.trim())) {
+        email.classList.add('error');
+        emailError.classList.add('visible');
+        valid = false;
+      } else {
+        email.classList.remove('error');
+        emailError.classList.remove('visible');
+      }
+
+      // Validate message
+      const message = document.getElementById('message');
+      const messageError = document.getElementById('messageError');
+      if (!message.value.trim()) {
+        message.classList.add('error');
+        messageError.classList.add('visible');
+        valid = false;
+      } else {
+        message.classList.remove('error');
+        messageError.classList.remove('visible');
+      }
+
+      if (valid) {
+        // Simulate form submission
+        const submitBtn = form.querySelector('[type="submit"]');
+        submitBtn.textContent = 'Sending…';
+        submitBtn.disabled = true;
+
+        setTimeout(() => {
+          form.reset();
+          submitBtn.innerHTML = 'Send Message <i class="ri-send-plane-line"></i>';
+          submitBtn.disabled = false;
+          document.getElementById('formSuccess').classList.add('visible');
+          setTimeout(() => {
+            document.getElementById('formSuccess').classList.remove('visible');
+          }, 5000);
+        }, 1400);
+      }
+    });
+
+    // Live validation on blur
+    ['firstName', 'lastName', 'email', 'message'].forEach(id => {
+      document.getElementById(id).addEventListener('blur', function () {
+        this.dispatchEvent(new Event('validate'));
+      });
+    });
+
+    /* ============================================================
+       BACK TO TOP
+    ============================================================ */
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      backToTop.classList.toggle('visible', window.scrollY > 400);
+    });
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ============================================================
+       PARTICLE CANVAS (Hero)
+    ============================================================ */
+    (function () {
+      const canvas = document.getElementById('particles-canvas');
+      const ctx    = canvas.getContext('2d');
+      let W, H, particles = [];
+
+      function resize() {
+        W = canvas.width  = canvas.offsetWidth;
+        H = canvas.height = canvas.offsetHeight;
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      const GOLD = 'rgba(201,168,76,';
+
+      class Particle {
+        constructor() { this.reset(); }
+        reset() {
+          this.x  = Math.random() * W;
+          this.y  = Math.random() * H;
+          this.r  = Math.random() * 1.5 + 0.3;
+          this.vx = (Math.random() - 0.5) * 0.3;
+          this.vy = -(Math.random() * 0.4 + 0.1);
+          this.a  = Math.random() * 0.5 + 0.1;
+          this.life = 0;
+          this.maxLife = Math.random() * 300 + 150;
+        }
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          this.life++;
+          if (this.life > this.maxLife || this.y < -5) this.reset();
+        }
+        draw() {
+          const progress = this.life / this.maxLife;
+          const alpha    = this.a * Math.sin(progress * Math.PI);
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+          ctx.fillStyle = GOLD + alpha + ')';
+          ctx.fill();
+        }
+      }
+
+      for (let i = 0; i < 80; i++) {
+        const p = new Particle();
+        p.life = Math.floor(Math.random() * p.maxLife); // stagger start
+        particles.push(p);
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, W, H);
+        particles.forEach(p => { p.update(); p.draw(); });
+        requestAnimationFrame(loop);
+      }
+
+      loop();
+    })();
+
+    /* ============================================================
+       SMOOTH ACTIVE NAV HIGHLIGHT (scroll spy)
+    ============================================================ */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.navbar__links a');
+
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.style.color = link.getAttribute('href') === '#' + entry.target.id
+              ? 'var(--gold)'
+              : '';
+          });
+        }
+      });
+    }, { threshold: 0.45 });
+
+    sections.forEach(s => spy.observe(s));
+  </script>
+</body>
+</html>
